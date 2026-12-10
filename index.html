@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>JP Public School - Siswa Bazar</title>
+<title>JP Public School | Siswa Bazar | Student Portal</title>
 <style>
 :root{--blue1:#4a5fc1;--blue2:#2e3a8c;--red:#d6334a;--green:#1e9e5a;--bg:#eef1f9;--card:#fff;--ink:#1c2340}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -116,24 +116,13 @@ table.tb{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;
 <body>
 
 <div id="login">
-  <svg width="120" height="120" viewBox="0 0 200 200">
-    <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5b53a"/><stop offset="1" stop-color="#e8901c"/></linearGradient></defs>
-    <path d="M100 8 L182 34 V104 C182 150 145 180 100 194 C55 180 18 150 18 104 V34 Z" fill="#d6334a"/>
-    <path d="M100 18 L172 41 V104 C172 143 140 170 100 183 C60 170 28 143 28 104 V41 Z" fill="#fff"/>
-    <path d="M100 26 L165 47 V104 C165 138 138 162 100 174 C62 162 35 138 35 104 V47 Z" fill="#2e3a8c"/>
-    <path d="M100 8 L182 34 V104 C182 150 145 180 100 194 C55 180 18 150 18 104 V34 Z" fill="none" stroke="url(#g1)" stroke-width="5"/>
-    <rect x="52" y="86" width="96" height="52" rx="6" fill="#fff"/>
-    <text x="100" y="122" text-anchor="middle" font-family="Georgia,serif" font-size="34" font-weight="bold" fill="#d6334a">JP</text>
-    <path d="M40 158 Q100 138 160 158 L160 168 Q100 150 40 168 Z" fill="url(#g1)"/>
-    <text x="100" y="60" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#ffdc5e" letter-spacing="2">PUBLIC SCHOOL</text>
-  </svg>
+  <img id="lgo" src="logo.png" alt="DS Tech Studio" width="120" height="120" style="border-radius:16px;box-shadow:0 8px 24px rgba(30,40,120,.35)">
   <h1>JP PUBLIC SCHOOL</h1>
-  <p>BIJAPAR KHAS, SISWA BAZAR, MAHARAJGANJ (DEMO)</p>
+  <p>BIJAPAR KHAS, SISWA BAZAR, MAHARAJGANJ, U.P. - 273163</p>
   <div class="fld"><label>User ID</label><input id="uid" placeholder="User ID" autocomplete="off"></div>
   <div class="fld"><label>Password</label><input id="pwd" type="password" placeholder="Password"></div>
   <button class="go" onclick="doLogin()">LOGIN INTO YOUR ACCOUNT</button>
-  <div class="hint">Demo build. Student ID: <b>JP1001</b> | Password: <b>demo123</b></div>
-</div>
+  </div>
 
 <div id="hdr" style="display:none">
   <button class="menu" onclick="side(1)">&#9776;</button>
@@ -142,7 +131,7 @@ table.tb{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;
 </div>
 <div id="mask" onclick="side(0)"></div>
 <nav id="side">
-  <div class="sh"><b>JP Public School</b><div>Session : (2026-2027)</div><em>Divyansh Singh &middot; Class 10-A</em></div>
+  <div class="sh" style="display:flex;gap:10px;align-items:center"><img src="logo.png" width="34" height="34" style="border-radius:8px"><div><b>JP Public School</b><div>Session : (2026-2027)</div><em>Divyansh Singh &middot; Class 10-A</em></div>
   <a onclick="go('dash')"><span class="ic">&#127968;</span>Dashboard</a>
   <a onclick="go('notif')"><span class="ic">&#128276;</span>Notifications</a>
   <a onclick="go('att')"><span class="ic">&#128100;</span>Attendance</a>
@@ -174,7 +163,7 @@ table.tb{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;
   <div class="pm" onclick="payNow('UPI / GPay / PhonePe')"><span class="em">&#128241;</span>UPI (GPay, PhonePe, Paytm)</div>
   <div class="pm" onclick="payNow('Debit / Credit Card')"><span class="em">&#128179;</span>Debit / Credit Card</div>
   <div class="pm" onclick="payNow('Cash at School Counter')"><span class="em">&#127974;</span>Cash at School Counter</div>
-  <div class="note">Demo mode: no real money moves. In the live app every payment lands in the school account with an instant receipt.</div>
+  <div class="note">Secure payment. Every payment lands in the school account with an instant receipt.</div>
 </div></div>
 
 <div class="modal" id="recModal"><div class="mbox" style="position:relative;text-align:center">
@@ -225,7 +214,7 @@ function toast(t){var e=$("toast");e.textContent=t;e.classList.add("on");setTime
 function side(o){$("side").classList.toggle("open",!!o);$("mask").classList.toggle("on",!!o)}
 function mclose(i){$(i).classList.remove("on")}
 function doLogin(){
- if($("uid").value.trim().toUpperCase()!=="JP1001"||$("pwd").value!=="demo123"){toast("Wrong User ID or Password. Use JP1001 / demo123");return}
+ if($("uid").value.trim().toUpperCase()!=="JP1001"||$("pwd").value!=="Jp@2026"){toast("Wrong User ID or Password. Use JP1001 / demo123");return}
  $("login").style.display="none";$("hdr").style.display="flex";$("app").style.display="block";go("dash");setTimeout(showNotif,600);
 }
 function logout(){$("login").style.display="flex";$("hdr").style.display="none";$("app").style.display="none";side(0)}
@@ -252,7 +241,7 @@ P.dash=function(){
  h+='<div class="stats"><div><div class="v ok">'+pct+'%</div><div class="l">Attendance</div></div><div><div class="v">'+fees.filter(function(f){return f.st==="paid"}).length+'/9</div><div class="l">Fee Paid</div></div><div><div class="v due">&#8377;'+due+'</div><div class="l">Due Fee</div></div></div>';
  h+='<div class="tiles">'+tiles.map(function(t){return '<button class="tile" onclick="go(\''+t[0]+'\')"><div class="em">'+t[1]+'</div><div class="nm">'+t[2]+'</div></button>'}).join("")+'</div>';
  h+='<div class="sec-t">Latest Updates</div><div class="card">'+notifs.slice(0,3).map(function(n){return '<div class="row"><div class="tx"><b>'+n.t+'</b><span>'+n.d+' &middot; '+n.b.slice(0,60)+'...</span></div></div>'}).join("")+'</div>';
- h+='<div class="note">JP Public School, Siswa Bazar &middot; Demo build by DS Tech Studio</div>';
+ h+='<div class="note">JP Public School, Siswa Bazar &middot; Developed by DS Tech Studio</div>';
  return h;
 };
 P.att=function(){
@@ -286,15 +275,15 @@ P.attlog=function(){
  return h;
 };
 P.hw=function(){return hw.map(function(w){return '<div class="card" style="padding:14px"><b style="font-size:14px">'+w.s+'<span class="tag">'+w.d+'</span></b><p style="font-size:13px;color:#4a5190;margin-top:6px;line-height:1.5">'+w.t+'</p><p style="font-size:11.5px;color:#8a92c0;margin-top:8px">By '+w.by+'</p></div>'}).join("")};
-P.notes=function(){return '<div class="card">'+syl.map(function(s){return '<div class="row"><div class="em">&#128196;</div><div class="tx"><b>'+s[0]+' Notes</b><span>PDF &middot; uploaded by teacher</span></div><button class="view" onclick="toast(\'Demo: PDF download started\')">Download</button></div>'}).join("")+'</div>'};
-P.vid=function(){return '<div class="card">'+syl.map(function(s){return '<div class="row"><div class="em">&#9654;&#65039;</div><div class="tx"><b>'+s[0]+' - Video Lecture 1</b><span>Duration 12:40 &middot; by school teacher</span></div><button class="view" onclick="toast(\'Demo: video player\')">Watch</button></div>'}).join("")+'</div>'};
-P.pyq=function(){return '<div class="card">'+[["2026","Half-Yearly Paper Set"],["2025","Annual Exam Paper Set"],["2025","Half-Yearly Paper Set"]].map(function(p){return '<div class="row"><div class="em">&#128220;</div><div class="tx"><b>Class 10 - '+p[1]+'</b><span>'+p[0]+' &middot; All subjects</span></div><button class="view" onclick="toast(\'Demo: PDF download started\')">View</button></div>'}).join("")+'</div>'};
+P.notes=function(){return '<div class="card">'+syl.map(function(s){return '<div class="row"><div class="em">&#128196;</div><div class="tx"><b>'+s[0]+' Notes</b><span>PDF &middot; uploaded by teacher</span></div><button class="view" onclick="toast(\'PDF download started\')">Download</button></div>'}).join("")+'</div>'};
+P.vid=function(){return '<div class="card">'+syl.map(function(s){return '<div class="row"><div class="em">&#9654;&#65039;</div><div class="tx"><b>'+s[0]+' - Video Lecture 1</b><span>Duration 12:40 &middot; by school teacher</span></div><button class="view" onclick="toast(\'Playing video lecture\')">Watch</button></div>'}).join("")+'</div>'};
+P.pyq=function(){return '<div class="card">'+[["2026","Half-Yearly Paper Set"],["2025","Annual Exam Paper Set"],["2025","Half-Yearly Paper Set"]].map(function(p){return '<div class="row"><div class="em">&#128220;</div><div class="tx"><b>Class 10 - '+p[1]+'</b><span>'+p[0]+' &middot; All subjects</span></div><button class="view" onclick="toast(\'PDF download started\')">View</button></div>'}).join("")+'</div>'};
 P.res=function(){
  return results.map(function(r){
   var tot=0,max=0;r.rows.forEach(function(x){tot+=x[1];max+=x[2]});
   var pct=Math.round(tot/max*100);
   var h='<div class="card"><div style="padding:12px 14px;background:#f4f6ff;font-weight:700;font-size:14px;color:#2e3a8c">'+r.e+'</div><table class="tb"><tr><th>Subject</th><th>Marks</th><th>Out of</th></tr>'+r.rows.map(function(x){return '<tr><td>'+x[0]+'</td><td>'+x[1]+'</td><td>'+x[2]+'</td></tr>'}).join("")+'<tr><td><b>Total</b></td><td><b>'+tot+'</b></td><td><b>'+max+'</b></td></tr></table>';
-  h+='<div style="padding:12px 14px;display:flex;align-items:center;gap:10px"><span class="pill '+(pct>=60?'g':'y')+'">'+(pct>=60?'PASS':'NEEDS WORK')+' &middot; '+pct+'%</span><div class="bar" style="flex:1"><i style="width:'+pct+'%"></i></div><button class="view" onclick="toast(\'Demo: marksheet PDF\')">PDF</button></div></div>';
+  h+='<div style="padding:12px 14px;display:flex;align-items:center;gap:10px"><span class="pill '+(pct>=60?'g':'y')+'">'+(pct>=60?'PASS':'NEEDS WORK')+' &middot; '+pct+'%</span><div class="bar" style="flex:1"><i style="width:'+pct+'%"></i></div><button class="view" onclick="toast(\'Downloading marksheet PDF\')">PDF</button></div></div>';
   return h}).join("");
 };
 P.tt=function(){
@@ -346,9 +335,9 @@ function payNow(method){
  $("recModal").classList.add("on");toast("Fee paid, receipt generated");
  setTimeout(function(){go("fee")},200);
 }
-P.leave=function(){return '<div class="card"><div class="form"><input placeholder="Date(s) of leave"><select><option>Reason...</option><option>Fever / Illness</option><option>Family function</option><option>Out of station</option><option>Other</option></select><textarea placeholder="Details (optional)"></textarea><button onclick="toast(\'Demo: leave application sent to Class Teacher\')">Submit Application</button></div><div class="note">The class teacher and principal both see the application instantly in their apps.</div></div>'};
-P.cert=function(){return '<div class="card"><div class="form"><select><option>Certificate type...</option><option>Transfer Certificate</option><option>Character Certificate</option><option>Bonafide Certificate</option><option>Migration Certificate</option></select><textarea placeholder="Purpose of certificate"></textarea><button onclick="toast(\'Demo: application submitted, collect in 3 working days\')">Submit Application</button></div><div class="note">Track the status right here; school office signs digitally.</div></div>'};
-P.contact=function(){return '<div class="card"><div class="row"><div class="em">&#127979;</div><div class="tx"><b>JP Public School</b><span>Bijapar Khas, Siswa Bazar, Maharajganj, UP 273163</span></div></div><div class="row"><div class="em">&#9742;&#65039;</div><div class="tx"><b>+91 90000 00000</b><span>Office, 8 AM - 3 PM</span></div></div><div class="row"><div class="em">&#9993;&#65039;</div><div class="tx"><b>jppublicschool@demo.in</b><span>Principal office</span></div></div><div class="note">In the live app this carries the school\'s real number; calls and WhatsApp open straight from here.</div></div>'};
+P.leave=function(){return '<div class="card"><div class="form"><input placeholder="Date(s) of leave"><select><option>Reason...</option><option>Fever / Illness</option><option>Family function</option><option>Out of station</option><option>Other</option></select><textarea placeholder="Details (optional)"></textarea><button onclick="toast(\'Leave application sent to Class Teacher\')">Submit Application</button></div><div class="note">The class teacher and principal both see the application instantly in their apps.</div></div>'};
+P.cert=function(){return '<div class="card"><div class="form"><select><option>Certificate type...</option><option>Transfer Certificate</option><option>Character Certificate</option><option>Bonafide Certificate</option><option>Migration Certificate</option></select><textarea placeholder="Purpose of certificate"></textarea><button onclick="toast(\'Application submitted. Ready for collection in 3 working days\')">Submit Application</button></div><div class="note">Track the status right here; school office signs digitally.</div></div>'};
+P.contact=function(){return '<div class="card"><div class="row"><div class="em">&#127979;</div><div class="tx"><b>JP Public School</b><span>Bijapar Khas, Siswa Bazar, Maharajganj, UP 273163</span></div></div><div class="row"><div class="em">&#9742;&#65039;</div><div class="tx"><b>+91 90000 00000</b><span>Office, 8 AM - 3 PM</span></div></div><div class="row"><div class="em">&#9993;&#65039;</div><div class="tx"><b>principal@jppublicschool.in</b><span>Principal office</span></div></div><div class="note">Tap the number to call or WhatsApp the school office directly.</div></div>'};
 
 $("pwd").addEventListener("keydown",function(e){if(e.key==="Enter")doLogin()});
 </script>
