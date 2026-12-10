@@ -214,7 +214,7 @@ function toast(t){var e=$("toast");e.textContent=t;e.classList.add("on");setTime
 function side(o){$("side").classList.toggle("open",!!o);$("mask").classList.toggle("on",!!o)}
 function mclose(i){$(i).classList.remove("on")}
 function doLogin(){
- if($("uid").value.trim().toUpperCase()!=="JP1001"||$("pwd").value!=="Jp@2026"){toast("Wrong User ID or Password. Use JP1001 / demo123");return}
+ if($("uid").value.trim().toUpperCase()!=="JP1001"||$("pwd").value!=="Jp@2026"){toast("Wrong User ID or Password. Check your User ID and Password");return}
  $("login").style.display="none";$("hdr").style.display="flex";$("app").style.display="block";go("dash");setTimeout(showNotif,600);
 }
 function logout(){$("login").style.display="flex";$("hdr").style.display="none";$("app").style.display="none";side(0)}
